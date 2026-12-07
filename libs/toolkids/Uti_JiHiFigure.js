@@ -44,11 +44,11 @@ Uti_JiHiFigure.id2src = function (pic_ids) {
 }
 Uti_JiHiFigure.id2fig = function (id, cb_extraInfo) {
     //for horiz arrage: style='margin: 0;display: inline-block;'
-    id = id.trim()
+    id = ("" + id).trim()
     var extraInfo = ""
     if (cb_extraInfo) extraInfo = cb_extraInfo(id)
     var src = Uti_JiHiFigure.id2src(id)
-    var img = `<figure style='margin: 0;display: inline-block;' class='mi'><img class='default_figimg' src='${src}'><figcaption>${id}${extraInfo}</figcaption></figure>`
+    var img = `<figure style='margin: 0;display: inline-block;' class='mi'><img class='default_figimg' src='${src}' title='${id}'><figcaption>${id}${extraInfo}</figcaption></figure>`
     return img;
 }
 Uti_JiHiFigure.ids2figs = function (idary, cb_extraInfo) {
@@ -63,13 +63,28 @@ Uti_JiHiFigure.ids2figs = function (idary, cb_extraInfo) {
     return ret;
 }
 Uti_JiHiFigure.id2img = function (id, cb_extraInfo) {
-    id = id.trim()
+    id = ("" + id).trim()
     var extraInfo = ""
     if (cb_extraInfo) extraInfo = cb_extraInfo(id)
     var src = Uti_JiHiFigure.id2src(id)
-    var img = `<img class='default_img' src='${src}'>`
+    var img = `<img class='default_img' src='${src}' title='${id}'>`
     return img;
 }
+Uti_JiHiFigure.ids2imgs = function (idary, cb_extraInfo) {
+    var imgs = ""
+    if (typeof idary === 'string') idary = idary.split(",");
+    idary.forEach(function (jid) {
+        if (jid && jid.length > 0) {
+            imgs += Uti_JiHiFigure.id2img(jid, cb_extraInfo)
+        }
+    })
+    return imgs;
+}
+
+
+
+
+///should be replaced by ids2imgs(). 
 Uti_JiHiFigure.idary2imgs = function (idary, cb_extraInfo) {
     var imgs = ""
     idary.forEach(function (jid) {
@@ -92,7 +107,7 @@ Uti_JiHiFigure.src2id = function (img_src) {
     return img_src;
 }
 Uti_JiHiFigure.imgHolder2idary = function (ehldr, imgFinder) {
-    if(!imgFinder) imgFinder = "img"
+    if (!imgFinder) imgFinder = "img"
     var retar = []
     $(ehldr).find(imgFinder).each(function () {
         var src = $(this).attr("src").trim();
